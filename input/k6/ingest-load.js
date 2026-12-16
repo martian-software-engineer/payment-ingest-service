@@ -1,7 +1,7 @@
 import http from 'k6/http';
 import { check } from 'k6';
 
-const GATEWAY_URL = __ENV.GATEWAY_URL || 'http://localhost:8080/events';
+const GATEWAY_URL = __ENV.GATEWAY_URL || 'http://MacBook-Air.local:8080/events';
 const RATE = Number(__ENV.RATE || 2000);
 const DURATION = __ENV.DURATION || '5m';
 const HOT_ACCOUNT = __ENV.HOT_ACCOUNT || 'merchant-001';
