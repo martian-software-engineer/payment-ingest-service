@@ -33,7 +33,10 @@ services:
         condition: service_healthy
     entrypoint: ["/bin/sh", "-c"]
     command:
-      - /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --if-not-exists --topic payments.events --partitions 6 --replication-factor 1
+      - |
+        for t in payments.events payments.events.dlq; do
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --if-not-exists --topic $$t --partitions 6 --replication-factor 1
+        done
     restart: "no"
 
   postgres:
