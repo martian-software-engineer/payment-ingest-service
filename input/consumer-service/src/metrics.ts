@@ -24,6 +24,27 @@ export const ledgerWrites = new Counter({
   registers: [registry],
 });
 
+/*export const duplicatesSkipped = new Counter({
+  name: 'duplicates_skipped_total',
+  help: 'Events skipped because the inbox already had them',
+  labelNames: ['design', 'source'],
+  registers: [registry],
+});
+
+export const parkedEvents = new Counter({
+  name: 'parked_events_total',
+  help: 'Events moved to the retry topic (Design B)',
+  labelNames: ['reason'],
+  registers: [registry],
+});
+
+export const dlqEvents = new Counter({
+  name: 'dlq_events_total',
+  help: 'Events sent to the dead-letter topic',
+  labelNames: ['design', 'reason'],
+  registers: [registry],
+});*/
+
 export const gatewayEvents = new Counter({
   name: 'gateway_events_total',
   help: 'Events accepted by the gateway',
