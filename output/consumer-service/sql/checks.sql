@@ -9,6 +9,7 @@ FROM (SELECT account_id, event_id FROM ledger GROUP BY account_id, event_id HAVI
 WITH firsts AS (
   SELECT DISTINCT ON (event_id) id, account_id, seq
   FROM ledger
+  WHERE kind = 'entry'
   ORDER BY event_id, id
 )
 SELECT count(*) AS out_of_order
@@ -19,6 +20,9 @@ FROM (
   FROM firsts
 ) t
 WHERE seq < prev_max;
+
+-- Pending entries still waiting for the settle worker (Design A)
+SELECT status, count(*) FROM ledger WHERE kind = 'entry' GROUP BY status;
 
 -- Balance drift: account balance vs sum of its ledger rows (must be 0 rows)
 SELECT a.account_id, a.balance, s.total
@@ -38,5 +42,5 @@ SELECT account_id = 'merchant-001' AS hot,
        percentile_cont(0.50) WITHIN GROUP (ORDER BY extract(epoch FROM created_at - produced_at)) AS p50_s,
        percentile_cont(0.99) WITHIN GROUP (ORDER BY extract(epoch FROM created_at - produced_at)) AS p99_s
 FROM ledger
-WHERE created_at > now() - interval '10 minutes'
+WHERE kind = 'entry' AND created_at > now() - interval '10 minutes'
 GROUP BY 1;

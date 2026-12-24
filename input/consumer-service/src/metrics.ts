@@ -24,7 +24,7 @@ export const ledgerWrites = new Counter({
   registers: [registry],
 });
 
-/*export const duplicatesSkipped = new Counter({
+export const duplicatesSkipped = new Counter({
   name: 'duplicates_skipped_total',
   help: 'Events skipped because the inbox already had them',
   labelNames: ['design', 'source'],
@@ -43,7 +43,7 @@ export const dlqEvents = new Counter({
   help: 'Events sent to the dead-letter topic',
   labelNames: ['design', 'reason'],
   registers: [registry],
-});*/
+});
 
 export const gatewayEvents = new Counter({
   name: 'gateway_events_total',

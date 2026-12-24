@@ -13,10 +13,24 @@ export interface ServiceConfig {
   hotAccount: string;
   /** Per-call fraud timeout on the ordered path (Design A, Design B retry path). */
   fraudTimeoutMs: number;
-  /** Per-call fraud timeout on Design B's main path; slower calls are parked. */
+  /** Per-call fraud timeout on the fast path (Design A with pending, Design B); slower calls wait. */
   fraudFastTimeoutMs: number;
   /** Total time a batch may spend on fraud checks, kept well under sessionTimeout. */
   batchBudgetMs: number;
+  /**
+   * Design A: when true, a fraud call slower than fraudFastTimeoutMs does not hold the
+   * batch. The event is written in order as 'pending' and settled by the settle worker.
+   */
+  pendingOnSlow: boolean;
+  /** Settle worker: how often it looks for pending rows, and how many it takes per pass. */
+  settleIntervalMs: number;
+  settleBatchSize: number;
+  settleConcurrency: number;
+  settleFraudTimeoutMs: number;
+  /** How long a worker holds a pending row before another worker may take it. */
+  settleLeaseMs: number;
+  /** Pending rows older than this are reversed instead of waiting for fraud. */
+  pendingMaxAgeMs: number;
   fraudConcurrency: number;
   applyConcurrency: number;
   sessionTimeoutMs: number;
@@ -45,8 +59,15 @@ export function loadConfig(overrides: Partial<ServiceConfig> = {}): ServiceConfi
     fraudUrl: env.FRAUD_URL ?? 'http://localhost:8081/check',
     hotAccount: env.HOT_ACCOUNT ?? 'merchant-001',
     fraudTimeoutMs: Number(env.FRAUD_TIMEOUT_MS ?? 6000),
-    fraudFastTimeoutMs: Number(env.FRAUD_FAST_TIMEOUT_MS ?? 150),
+    fraudFastTimeoutMs: Number(env.FRAUD_FAST_TIMEOUT_MS ?? 100),
     batchBudgetMs: Number(env.BATCH_BUDGET_MS ?? 15000),
+    pendingOnSlow: (env.PENDING_ON_SLOW ?? 'true') !== 'false',
+    settleIntervalMs: Number(env.SETTLE_INTERVAL_MS ?? 1000),
+    settleBatchSize: Number(env.SETTLE_BATCH_SIZE ?? 500),
+    settleConcurrency: Number(env.SETTLE_CONCURRENCY ?? 256),
+    settleFraudTimeoutMs: Number(env.SETTLE_FRAUD_TIMEOUT_MS ?? 8000),
+    settleLeaseMs: Number(env.SETTLE_LEASE_MS ?? 60000),
+    pendingMaxAgeMs: Number(env.PENDING_MAX_AGE_MS ?? 600000),
     fraudConcurrency: Number(env.FRAUD_CONCURRENCY ?? 256),
     applyConcurrency: Number(env.APPLY_CONCURRENCY ?? 16),
     sessionTimeoutMs: Number(env.SESSION_TIMEOUT_MS ?? 30000),

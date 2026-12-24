@@ -40,6 +40,20 @@ export const parkedEvents = new Counter({
   registers: [registry],
 });
 
+export const pendingWrites = new Counter({
+  name: 'pending_writes_total',
+  help: 'Events written to the ledger as pending because the fraud check was slow',
+  labelNames: ['design'],
+  registers: [registry],
+});
+
+export const settled = new Counter({
+  name: 'pending_settled_total',
+  help: 'Pending ledger rows resolved by the settle worker',
+  labelNames: ['result'],
+  registers: [registry],
+});
+
 export const dlqEvents = new Counter({
   name: 'dlq_events_total',
   help: 'Events sent to the dead-letter topic',

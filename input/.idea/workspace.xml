@@ -4,8 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7e65e09e-ed2e-4da0-a844-78abb424f23f" name="Changes" comment="Added helper files for initial refactoring and redesig">
+    <list default="true" id="7e65e09e-ed2e-4da0-a844-78abb424f23f" name="Changes" comment="Added tests and grafana dashboards">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/consumer-service/src/metrics.ts" beforeDir="false" afterPath="$PROJECT_DIR$/consumer-service/src/metrics.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,7 +24,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$/.." value="ci-test" />
+        <entry key="$PROJECT_DIR$/.." value="main" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
@@ -41,61 +43,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000000000000003" />
-      <entry key="MS500" value="1.0012568254368177" />
-      <entry key="S2" value="1.1882863083292265" />
-      <entry key="S5" value="1.51277577086888" />
-      <entry key="S10" value="1.716083633990388" />
-      <entry key="S30" value="1.8946529178577254" />
-      <entry key="S60" value="1.9458609400244937" />
-      <entry key="M2" value="1.9725639309199132" />
-      <entry key="M5" value="2.068880275411024" />
-      <entry key="M10" value="3.5928332957409626" />
-      <entry key="M15" value="6.350702512708805" />
-      <entry key="M30" value="15.880260173567745" />
-      <entry key="H1" value="53.557455775117944" />
-      <entry key="H2" value="174.81401054653426" />
-      <entry key="H4" value="373.8278343912035" />
-      <entry key="D1" value="804.3296130018701" />
-      <entry key="W1" value="939.3721007389443" />
+      <entry key="MS100" value="1.0447350678050817E-12" />
+      <entry key="MS500" value="0.004016069635375259" />
+      <entry key="S2" value="0.25173888772416386" />
+      <entry key="S5" value="0.5760783787859147" />
+      <entry key="S10" value="0.7706787305078491" />
+      <entry key="S30" value="1.289548571105453" />
+      <entry key="S60" value="2.4747474754978933" />
+      <entry key="M2" value="5.466318927947995" />
+      <entry key="M5" value="17.124009338041542" />
+      <entry key="M10" value="42.50342435252688" />
+      <entry key="M15" value="71.11608963653501" />
+      <entry key="M30" value="149.58646415069458" />
+      <entry key="H1" value="244.9881201251149" />
+      <entry key="H2" value="325.2033478076314" />
+      <entry key="H4" value="388.4983097253626" />
+      <entry key="D1" value="872.0604577850128" />
+      <entry key="W1" value="1316.884525839485" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="1.0214462140045989E-117" />
-      <entry key="S60" value="8.408604044644986E-59" />
-      <entry key="M2" value="2.9664677267563466E-29" />
-      <entry key="M5" value="3.1729961967126034E-11" />
-      <entry key="M10" value="4.885534064912631E-5" />
-      <entry key="M15" value="0.006247802905627971" />
-      <entry key="M30" value="0.9362087395675528" />
-      <entry key="H1" value="13.632106658282337" />
-      <entry key="H2" value="57.79988350172176" />
-      <entry key="H4" value="124.76741417890466" />
-      <entry key="D1" value="246.81909578879055" />
-      <entry key="W1" value="279.14449466702877" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000000000588" />
+      <entry key="S2" value="1.0004923622119875" />
+      <entry key="S5" value="1.0480673017257744" />
+      <entry key="S10" value="1.2526675690903646" />
+      <entry key="S30" value="2.5483580864701625" />
+      <entry key="S60" value="4.834593164086767" />
+      <entry key="M2" value="8.621085052064899" />
+      <entry key="M5" value="15.335540443088968" />
+      <entry key="M10" value="21.305437060691837" />
+      <entry key="M15" value="25.156512548735144" />
+      <entry key="M30" value="31.59667113978296" />
+      <entry key="H1" value="36.68315801226165" />
+      <entry key="H2" value="40.021656050836" />
+      <entry key="H4" value="44.73949830190535" />
+      <entry key="D1" value="175.049287579356" />
+      <entry key="W1" value="299.05541524549153" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8888426811665725" />
-      <entry key="MS500" value="0.977897558277328" />
-      <entry key="S2" value="1.1798196863766592" />
-      <entry key="S5" value="1.5075862817717804" />
-      <entry key="S10" value="1.712923322172014" />
-      <entry key="S30" value="1.893433758682411" />
-      <entry key="S60" value="1.945227588015904" />
-      <entry key="M2" value="1.9722410578937155" />
-      <entry key="M5" value="2.0687486248444276" />
-      <entry key="M10" value="3.5928065178515043" />
-      <entry key="M15" value="6.356874344765621" />
-      <entry key="M30" value="16.81535184918273" />
-      <entry key="H1" value="67.18043233845695" />
-      <entry key="H2" value="232.59151392043617" />
-      <entry key="H4" value="498.5686332967143" />
-      <entry key="D1" value="1051.1388775810274" />
-      <entry key="W1" value="1218.514963014557" />
+      <entry key="MS100" value="2.172928156415317E-5" />
+      <entry key="MS500" value="0.11851255929382136" />
+      <entry key="S2" value="0.7886151982962953" />
+      <entry key="S5" value="1.3767455692525734" />
+      <entry key="S10" value="1.8663775191053331" />
+      <entry key="S30" value="3.7147902571425613" />
+      <entry key="S60" value="7.171445490676202" />
+      <entry key="M2" value="13.943514834493378" />
+      <entry key="M5" value="32.306742183459264" />
+      <entry key="M10" value="63.64571050141865" />
+      <entry key="M15" value="96.11550185365225" />
+      <entry key="M30" value="181.05952691288235" />
+      <entry key="H1" value="281.59043435083606" />
+      <entry key="H2" value="365.1781457019871" />
+      <entry key="H4" value="433.2118883463638" />
+      <entry key="D1" value="1047.0999998891614" />
+      <entry key="W1" value="1615.937797223111" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -113,7 +115,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "task-01",
     "javascript.preferred.runtime.type.id": "node",
     "last_opened_file_path": "/Users/katyacabreraislas/Documents/Projects/payments-service/input",
     "node.js.detected.package.eslint": "true",
@@ -129,21 +131,12 @@
     "ts.external.directory.path": "/Applications/WebStorm.app/Contents/plugins/javascript-plugin/jsLanguageServicesImpl/external"
   }
 }]]></component>
-  <component name="RunManager" selected="npm.consumer2">
+  <component name="RunManager" selected="npm.consumer">
     <configuration name="consumer" type="js.build_tools.npm">
       <package-json value="$PROJECT_DIR$/consumer-service/package.json" />
       <command value="start" />
       <node-interpreter value="project" />
       <envs />
-      <method v="2" />
-    </configuration>
-    <configuration name="consumer2" type="js.build_tools.npm">
-      <package-json value="$PROJECT_DIR$/../output/consumer-service/package.json" />
-      <command value="start" />
-      <node-interpreter value="project" />
-      <envs>
-        <env name="METRICS_PORT" value="9467" />
-      </envs>
       <method v="2" />
     </configuration>
     <configuration name="gateway" type="js.build_tools.npm">
@@ -167,7 +160,6 @@
       <method v="2" />
     </configuration>
     <list>
-      <item itemvalue="npm.consumer2" />
       <item itemvalue="npm.consumer" />
       <item itemvalue="npm.migrate" />
       <item itemvalue="npm.gateway" />
@@ -190,7 +182,7 @@
       <workItem from="1797574293566" duration="8923000" />
       <workItem from="1797616785499" duration="15793000" />
       <workItem from="1797898151420" duration="47000" />
-      <workItem from="1797898213307" duration="10991000" />
+      <workItem from="1797898213307" duration="23812000" />
     </task>
     <task id="LOCAL-00001" summary="Added helper files for initial refactoring and redesig">
       <option name="closed" value="true" />
@@ -200,7 +192,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797932360854</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Added tests and grafana dashboards">
+      <option name="closed" value="true" />
+      <created>1797971657395</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1797971657395</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -208,6 +208,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Added helper files for initial refactoring and redesig" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added helper files for initial refactoring and redesig" />
+    <MESSAGE value="Added tests and grafana dashboards" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added tests and grafana dashboards" />
   </component>
 </project>

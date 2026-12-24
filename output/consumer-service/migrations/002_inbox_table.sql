@@ -49,3 +49,17 @@ CREATE TABLE IF NOT EXISTS parked_events (
 );
 
 CREATE INDEX IF NOT EXISTS parked_events_account_idx ON parked_events (account_id);
+
+-- 6. Optimistic writes: an event whose fraud check is slow is written in order as
+--    'pending' and settled later by the settle worker. A rejected pending event is
+--    reversed with a separate 'reversal' row, so the ledger stays append-only.
+ALTER TABLE ledger ADD COLUMN IF NOT EXISTS status       TEXT NOT NULL DEFAULT 'settled'
+  CHECK (status IN ('settled', 'pending', 'reversed'));
+ALTER TABLE ledger ADD COLUMN IF NOT EXISTS kind         TEXT NOT NULL DEFAULT 'entry'
+  CHECK (kind IN ('entry', 'reversal'));
+ALTER TABLE ledger ADD COLUMN IF NOT EXISTS reversal_of  UUID;
+ALTER TABLE ledger ADD COLUMN IF NOT EXISTS settled_at   TIMESTAMPTZ;
+ALTER TABLE ledger ADD COLUMN IF NOT EXISTS attempts     INT NOT NULL DEFAULT 0;
+ALTER TABLE ledger ADD COLUMN IF NOT EXISTS locked_until TIMESTAMPTZ;
+
+CREATE INDEX IF NOT EXISTS ledger_pending_idx ON ledger (id) WHERE status = 'pending';
